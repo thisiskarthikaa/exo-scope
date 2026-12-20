@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+# Raw FITS downloads live in Lightkurve's own cache (~/.lightkurve), outside this repository.
+*.fits
+# Synthetic test caches must never be committed as data.
+data/synthetic/
+.streamlit/secrets.toml
