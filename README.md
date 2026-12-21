@@ -1,105 +1,68 @@
 # EXO-SCOPE
+### Exoplanet Transit Detection & Light-Curve Analysis
 
-An interactive website that takes real NASA TESS photometry through a complete transit-detection workflow: quality filtering, detrending, period search, transit fitting, uncertainty estimation and statistical validation. Every number and chart on the site is computed from the downloaded observations when the app runs.
+**Looking beyond the light.**
 
-The default target is **WASP-18** (TIC 100100827), a star with a known hot Jupiter whose transit is deep and short-period, so the signal is clear in two TESS sectors. Signals are reported as *candidates*; a planet is described as confirmed only where the published literature says so, and the site names that publication.
+EXO-SCOPE is an independent astronomy project focused on analysing stellar brightness variations to identify potential exoplanet transits using real observational data from NASA's Transiting Exoplanet Survey Satellite (TESS).
 
-## Pages
+The project brings together astronomical data processing, signal detection, transit modelling, statistical analysis, and scientific visualisation in one interactive research platform.
 
-| Page | Content |
-|---|---|
-| Home | Hero plot of the folded transit, plain-language explanation of the method |
-| Observation Explorer | Target metadata, sectors, data coverage, quality-flag breakdown, background flux |
-| Light-curve Analysis | SAP vs PDCSAP, fitted trend, detrending-method comparison, interactive detrending controls |
-| Transit Detection | BLS periodogram, aliases, highlighted transits, per-transit gallery and timing table |
-| Scientific Results | Period, depth, duration, Rp/R★ with two kinds of uncertainty; SDE, false-alarm probability, ΔBIC, odd-even and secondary tests; O−C diagram; JSON/CSV download |
-| Methodology | Every step, decision, limitation and false-positive source |
-| About and References | Stack, data attribution, references |
+## Project Overview
 
-## Quick start (Windows)
+When a planet passes in front of its host star, it causes a small, measurable decrease in the star's observed brightness. This phenomenon, known as a **transit**, provides a way to detect and study planets beyond our Solar System.
 
-Requires Python 3.10 or newer from python.org. In PowerShell:
+EXO-SCOPE explores this process through a complete light-curve analysis workflow, from raw photometric observations to transit candidates and their statistical interpretation.
 
-```powershell
-git clone <your-repo-url> exo-scope
-cd exo-scope
-py -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r requirements-fetch.txt
-python scripts\fetch_data.py
-streamlit run app.py
-```
+## Key Features
 
-If PowerShell refuses to run the activation script, run `Set-ExecutionPolicy -Scope Process Bypass` first, then activate again.
+- **Observation Explorer** — Explore target information, observation sectors, data coverage, and photometric measurements.
+- **Light-Curve Analysis** — Examine stellar brightness variations, compare flux measurements, and explore detrending methods.
+- **Transit Detection** — Search for periodic transit signals and visualise potential transit events.
+- **Scientific Results** — Investigate transit parameters, uncertainty estimates, statistical tests, and transit timing variations.
+- **Methodology** — Understand the scientific reasoning, analytical decisions, and limitations behind the pipeline.
+- **About & References** — Explore project background, scientific references, and data acknowledgements.
 
-On macOS or Linux use `python3 -m venv .venv`, `source .venv/bin/activate` and forward slashes.
+## Scientific Workflow
 
-`fetch_data.py` downloads the SPOC 2-minute light curves for sectors 2 and 3 from NASA’s MAST archive and stores a compact table (`data/cache/TIC100100827.csv.gz` plus a small JSON file). The large FITS files stay in Lightkurve’s own cache in your home folder, not in this repository.
+EXO-SCOPE follows a structured analytical pipeline:
 
-Other targets: `python scripts\fetch_data.py --tic <TIC ID> --sectors <sector numbers>`. Every cached target appears in the sidebar selector.
+1. **Data Acquisition** — Retrieve real TESS photometric observations.
+2. **Quality Filtering** — Remove unreliable measurements and invalid data points.
+3. **Normalisation & Detrending** — Correct instrumental and stellar variability.
+4. **Period Search** — Use the Box Least Squares (BLS) algorithm to identify periodic transit-like signals.
+5. **Transit Modelling** — Fit transit profiles and estimate relevant parameters.
+6. **Uncertainty Estimation** — Evaluate parameter uncertainties using statistical techniques.
+7. **Signal Validation** — Apply statistical checks to assess the reliability of detected candidates.
 
-The first visit to a page runs the whole pipeline (about a minute on a laptop) and is cached afterwards.
+## Data Source
 
-## Data source
+The project uses observational data from:
 
-* Mission: NASA TESS. Products: SPOC light curves (SAP and PDCSAP flux, quality flags), 120-second cadence.
-* Access: MAST via Lightkurve; no account, API key or payment is needed.
-* Stored per target: time, sector, SAP flux, PDCSAP flux and error, SAP background, quality flags, plus target metadata. Nothing is simulated.
+- **Mission:** NASA Transiting Exoplanet Survey Satellite (TESS)
+- **Archive:** Mikulski Archive for Space Telescopes (MAST)
+- **Data Products:** Science Processing Operations Center (SPOC) light curves
+- **Cadence:** 120 seconds
 
-## Methodology in brief
+The default analysis target is **WASP-18 (TIC 100100827)**, a star with a known hot Jupiter.
 
-1. Reject cadences with quality-flag mask 175 or non-finite flux; normalise per sector.
-2. Detrend with a running median (or Savitzky-Golay) in two passes; the second pass masks the detected transits so the filter cannot absorb them. Clip only upward outliers.
-3. Search 10-minute-binned data with Box Least Squares; report SDE and period aliases.
-4. Fit a five-parameter trapezoid; errors from the covariance matrix and a residual bootstrap.
-5. Measure every transit time separately, fit a linear ephemeris, and plot O−C.
-6. Validate: shuffled-flux false-alarm probability, ΔBIC, depth S/N, odd-even depths, secondary eclipse.
+All scientific results are interpreted cautiously. A detected transit-like signal is treated as a candidate rather than automatically classified as a confirmed planet.
 
-The **Methodology** page documents each choice and lists what is *not* tested (centroid motion, difference imaging, red-noise false alarms).
+## Technologies
 
-## Tests
-
-```powershell
-pip install -r requirements-dev.txt
-python -m pytest
-```
-
-63 tests cover the analysis functions against analytic values and injected signals, missing and corrupt data, cache round trips, the Lightkurve conversion, every Streamlit page, and the checks that plots contain the pipeline’s computed arrays. The suite takes about two minutes.
-
-**Synthetic data policy.** The tests use generated light curves with injected transits (`tests/synthetic.py`) because a known truth is needed to verify the code. They are written only to temporary folders, labelled `SYNTHETIC TEST DATA`, and the app shows a warning banner on every page if it is ever pointed at data that is not real TESS data. The test suite cannot check the real WASP-18 numbers; compare them with the literature yourself (see the Scientific Results page).
-
-## Deploying on Streamlit Community Cloud (free)
-
-1. Run the fetch step locally and confirm `data/cache/TIC100100827.csv.gz` exists (check its size; it is a few megabytes at most). Commit it: the cloud app reads this file and does not contact MAST.
-2. Create a GitHub repository and push this project.
-3. Go to https://share.streamlit.io, sign in with GitHub, choose **Create app**, pick the repository and branch, and set the main file to `app.py`.
-4. Under *Advanced settings* choose Python 3.11 or 3.12. Deploy. `requirements.txt` contains only what the app needs; Lightkurve is not installed on the server.
-
-The cloud app runs the analysis on first load per server start (one to a few minutes on shared CPU), then serves cached results.
-
-## Project layout
-
-```
-app.py                  navigation and sidebar
-views/                  one file per page
-exoscope/
-  config.py             paths, defaults, reference list
-  data.py               download, cache, load, validate
-  preprocessing.py      quality mask, normalisation, detrending, binning
-  detection.py          BLS search, aliases, shuffled-flux test
-  transit_model.py      trapezoid model, fit, transit times, ephemeris
-  pipeline.py           end-to-end analysis and result container
-  interpret.py          statistics -> cautious plain-language statements
-  plots.py              Plotly figures
-  ui.py                 theme and shared Streamlit helpers
-scripts/fetch_data.py   MAST download
-tests/                  pytest suite
-```
+Python · NumPy · Pandas · SciPy · Astropy · Lightkurve · Plotly · Streamlit
 
 ## Limitations
 
-Correlated noise can survive detrending and mimic a signal; the false-alarm test cannot detect that. The transit model is a trapezoid, so Rp/R★ is approximate. Contamination from a nearby eclipsing binary is not excluded. See the Methodology page.
+Transit detection alone cannot establish the existence of a planet with certainty. Correlated noise, stellar variability, nearby eclipsing binaries, and instrumental effects can produce misleading signals.
+
+The project uses statistical validation techniques but does not replace independent observational confirmation or a complete false-positive analysis.
 
 ## Acknowledgements
 
-This work uses data from the TESS mission, obtained from the Mikulski Archive for Space Telescopes (MAST) at the Space Telescope Science Institute. Software: Astropy, Lightkurve, NumPy, pandas, SciPy, Plotly, Streamlit.
+This project uses data from NASA's TESS mission, obtained through the Mikulski Archive for Space Telescopes (MAST) at the Space Telescope Science Institute.
+
+Built as an independent project exploring exoplanet detection, astronomical photometry, and scientific data analysis.
+
+---
+
+*EXO-SCOPE · Looking Beyond the Light*
