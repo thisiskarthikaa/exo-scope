@@ -1,12 +1,22 @@
-__pycache__/
-*.pyc
+# Private configuration
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Local data and downloaded observations
+data/cache/
+data/synthetic/
+
+# Python environments and temporary files
 .venv/
 venv/
+__pycache__/
+*.pyc
 .pytest_cache/
 .ipynb_checkpoints/
+
+# System files
 .DS_Store
-# Raw FITS downloads live in Lightkurve's own cache (~/.lightkurve), outside this repository.
-*.fits
-# Synthetic test caches must never be committed as data.
-data/synthetic/
-.streamlit/secrets.toml
+Thumbs.db
+*.log
