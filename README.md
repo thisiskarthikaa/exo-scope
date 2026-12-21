@@ -3,9 +3,13 @@
 
 **Looking beyond the light.**
 
+🌐 **Live Application:** [Launch EXO-SCOPE](https://exo-scope.streamlit.app/)
+
 EXO-SCOPE is an independent astronomy project focused on analysing stellar brightness variations to identify potential exoplanet transits using real observational data from NASA's Transiting Exoplanet Survey Satellite (TESS).
 
 The project brings together astronomical data processing, signal detection, transit modelling, statistical analysis, and scientific visualisation in one interactive research platform.
+
+---
 
 ## Project Overview
 
