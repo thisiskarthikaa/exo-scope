@@ -1,0 +1,34 @@
+{
+  "tic": 100100827,
+  "name": "TIC 100100827",
+  "ra_deg": 24.3543062905944,
+  "dec_deg": -45.6778823650122,
+  "tmag": 8.82870007,
+  "teff_k": 6226.0,
+  "logg": 4.25879002,
+  "radius_rsun": 1.34658003,
+  "sectors": [
+    {
+      "sector": 2,
+      "camera": 2,
+      "ccd": 2,
+      "cadences": 18699,
+      "crowdsap": 0.98724049,
+      "flfrcsap": 0.94842738,
+      "cdpp_1hr_ppm": 164.5799408
+    },
+    {
+      "sector": 3,
+      "camera": 2,
+      "ccd": 1,
+      "cadences": 19412,
+      "crowdsap": 0.98860914,
+      "flfrcsap": 0.95313478,
+      "cdpp_1hr_ppm": 141.8490448
+    }
+  ],
+  "exposure_s": 120,
+  "data_origin": "NASA TESS SPOC light curves (MAST)",
+  "fetched_utc": "2026-12-20T15:55:41+00:00",
+  "lightkurve_version": "2.6.0"
+}
